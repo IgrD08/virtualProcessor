@@ -65,20 +65,17 @@ returnValue push(processor *proc)
 
     proc->IP += sizeof(uint8_t);
 
-    if (commandCode & 0x20)
-    {
-        memcpy(&args, &proc->code[proc->IP], sizeof(stackElem_t));
-
-        res += args;
-        args = 0;
-        proc->IP += sizeof(stackElem_t);
-    }
     if (commandCode & 0x40)
     {
         memcpy(&args, &proc->code[proc->IP], sizeof(uint8_t));
-
         res += (stackElem_t)proc->reg[args];
         proc->IP += sizeof(uint8_t);
+    }
+    if (commandCode & 0x20)
+    {
+        memcpy(&args, &proc->code[proc->IP], sizeof(stackElem_t));
+        res += args;
+        proc->IP += sizeof(stackElem_t);
     }
     if (commandCode & 0x80)
     {
